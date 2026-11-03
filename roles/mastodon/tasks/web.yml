@@ -7,43 +7,6 @@
   with_items:
     - "{{ mastodon_web_dir }}/public/system"
 
-# - name: Mastodon web directories
-#   ansible.builtin.file:
-#     state: directory
-#     recurse: yes
-#     path: "{{ item }}"
-#     mode: 0644
-#   with_items:
-#     - "{{ mastodon_web_build_dir }}/docker/mastodon-web"
-
-- name: Mastodon build directory
-  ansible.builtin.file:
-    state: directory
-    path: "{{ mastodon_web_build_dir | dirname }}"
-    recurse: yes
-
-- name: Clone mastodon.ops to build Docker images out of it
-  git:
-    repo: git@github.com:epfl-si/mastodon.ops.git
-    dest: '{{ mastodon_web_build_dir }}'
-    version: main
-    accept_newhostkey: true
-
-# - name: Clone mastodon.ops to build Docker images out of it
-#   git:
-#     repo: https://github.com/epfl-si/mastodon.ops.git
-#     dest: '{{ mastodon_web_build_dir }}'
-#     version: main
-  # register: _web_build_dir
-
-#- name: Build Mastodon web image
-#  community.docker.docker_image:
-#    name: "{{ mastodon_web_image }}"
-#    source: build
-#    force_source: yes
-#    build:
-#      path: '{{ mastodon_web_build_dir }}/docker/mastodon-web'
-
 - name: Mastodon web container
   community.docker.docker_container:
     name: "{{ mastodon_web_container_name }}"
