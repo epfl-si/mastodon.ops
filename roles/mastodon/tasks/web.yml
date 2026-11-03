@@ -24,9 +24,16 @@
 
 - name: Clone mastodon.ops to build Docker images out of it
   git:
-    repo: https://github.com/epfl-si/mastodon.ops.git
+    repo: git@github.com:epfl-si/mastodon.ops.git
     dest: '{{ mastodon_web_build_dir }}'
     version: main
+    accept_newhostkey: true
+
+# - name: Clone mastodon.ops to build Docker images out of it
+#   git:
+#     repo: https://github.com/epfl-si/mastodon.ops.git
+#     dest: '{{ mastodon_web_build_dir }}'
+#     version: main
   # register: _web_build_dir
 
 #- name: Build Mastodon web image
