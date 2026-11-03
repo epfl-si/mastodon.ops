@@ -1,8 +1,24 @@
+- name: Mastodon monitoring directory
+  ansible.builtin.file:
+    state: directory
+    path: "{{ mastodon_monitoring_dir }}"
+  tags:
+    - mastodon.monitoring
+
+- name: Mastodon Prometheus Exporter ad hoc collector
+  ansible.builtin.template:
+    src: adhoc.rb
+    dest: "{{ mastodon_monitoring_dir }}/adhoc.rb"
+  register: _mastodon_monitoring_adhoc
+  tags:
+    - mastodon.monitoring
+
 - name: Mastodon Prometheus Exporter
   community.docker.docker_container:
     name: "{{ mastodon_monitoring_container_name }}"
     image: "{{ mastodon_web_image }}"
     restart_policy: unless-stopped
+    restart: "{{ _mastodon_monitoring_adhoc is changed }}"
     networks:
       - name: "{{ mastodon_docker_internal_network_name }}"
     env: "{{ mastodon_env }}"
@@ -18,6 +34,6 @@
       - /mastodon/monitoring/adhoc.rb
       - --verbose
     volumes:
-      - "{{ mastodon_web_build_dir }}/docker/mastodon-web/monitoring/adhoc.rb:/mastodon/monitoring/adhoc.rb"
+      - "{{ mastodon_monitoring_dir }}/adhoc.rb:/mastodon/monitoring/adhoc.rb"
   tags:
     - mastodon.monitoring

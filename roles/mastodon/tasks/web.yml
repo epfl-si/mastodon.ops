@@ -7,14 +7,14 @@
   with_items:
     - "{{ mastodon_web_dir }}/public/system"
 
-- name: Mastodon web directories
-  ansible.builtin.file:
-    state: directory
-    recurse: yes
-    path: "{{ item }}"
-    mode: 0644
-  with_items:
-    - "{{ mastodon_web_build_dir }}/docker/mastodon-web"
+# - name: Mastodon web directories
+#   ansible.builtin.file:
+#     state: directory
+#     recurse: yes
+#     path: "{{ item }}"
+#     mode: 0644
+#   with_items:
+#     - "{{ mastodon_web_build_dir }}/docker/mastodon-web"
 
 - name: Mastodon build directory
   ansible.builtin.file:

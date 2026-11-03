@@ -42,6 +42,9 @@ class MastodonAdHocCollector < PrometheusExporter::Server::TypeCollector
                                                  .where(statuses: { local: true })
                                                  .count
 
+    # TODO: 
+    #   - How many sign in the instance has (sign_in_count)
+    #   - How many active users
     [
       user_count_gauge,
       status_count_gauge,
