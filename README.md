@@ -45,11 +45,11 @@ production inventory. If needed, you can use `--protect` to add a basic
 authentication middlewar in the Traefik setup.
 
 > [!NOTE]  
-> Due to the instrumentation of the Mastodon metrics inside the Mastodon
-> image, you will have to *push* an updated version of
-> [mastodon-web/Dockerfile](docker/mastodon-web/Dockerfile) with
-> the correct Mastodon version that will be cloned and built on the target.
-> Version has to be changed in [vars/versions.yml](vars/versions.yml) too.
+> To upgrade Mastodon, only change `mastodon_version` in [vars/versions.yml].
+> The official Mastodon images are used as they are: the Prometheus
+> instrumentation is built into Mastodon and enabled with the
+> `MASTODON_PROMETHEUS_EXPORTER_*` variables, while the custom metrics
+> collector [adhoc.rb] is deployed on the server by Ansible.
 
 
 ## Files organisation
@@ -91,6 +91,9 @@ vdc                           400G disk
 [Ansible]: https://ansible.com
 [Ansible suitcase]: https://github.com/epfl-si/ansible.suitcase
 [Let's Encrypt]: https://letsencrypt.org/
+
+[vars/versions.yml]: vars/versions.yml
+[adhoc.rb]: roles/mastodon/templates/adhoc.rb
 
 <a rel="me" href="https://social.epfl.ch/@epfladmin"> </a>
 <meta name="fediverse:creator" content="@epfladmin@social.epfl.ch">
