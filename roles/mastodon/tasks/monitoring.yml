@@ -30,6 +30,8 @@
       - prometheus_exporter
       - -b
       - 0.0.0.0
+      - --timeout
+      - "8"
       - -a
       - /mastodon/monitoring/adhoc.rb
       - --verbose
