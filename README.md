@@ -49,7 +49,9 @@ authentication middlewar in the Traefik setup.
 > The official Mastodon images are used as they are: the Prometheus
 > instrumentation is built into Mastodon and enabled with the
 > `MASTODON_PROMETHEUS_EXPORTER_*` variables, while the custom metrics
-> collector [adhoc.rb] is deployed on the server by Ansible.
+> collector [adhoc.rb] is deployed on the server by Ansible. Its metrics are
+> computed every 5 minutes in the background; its header explains how to query
+> them.
 
 
 ## Files organisation
