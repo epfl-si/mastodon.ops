@@ -4,6 +4,26 @@ This list announcements done by [@epfladmin] on https://social.epfl.ch.
 
 #EPFL #MastodonUpdate #BOFH
 
+### Dec 11
+
+📢 The Mastodon instance of :logo_epfl: has been successfully upgraded to the version v4.7.8: https://github.com/mastodon/mastodon/releases/tag/v4.7.8. This security release fixes, among others, an open redirect.
+
+#EPFL #MastodonUpdate #BOFH
+
+→ https://social.epfl.ch/@epfladmin/117764584190801356
+
+
+### Dec 2
+
+📢 The Mastodon instance of :logo_epfl: has been successfully upgraded to the version v4.7.7: https://github.com/mastodon/mastodon/releases/tag/v4.7.7
+
+Hopefully our next upgrade will be to v5.0! https://blog.joinmastodon.org/2026/12/mastodon-5.0/
+
+#EPFL #MastodonUpdate #BOFH
+
+→ https://social.epfl.ch/@epfladmin/117717943773314014
+
+
 ### Nov 22
 
 📢 The Mastodon instance of :logo_epfl: has been successfully upgraded to the version v4.7.6 (https://github.com/mastodon/mastodon/releases/tag/v4.7.6.
