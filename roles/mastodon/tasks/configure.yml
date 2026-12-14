@@ -37,11 +37,15 @@
       outcome="$(
             tootctl account create "{{ u.name }}" --email "{{ u.email }}" --confirmed --approve{%
           if u.role is defined %} --role {{ u.role }}{% endif %} 2>&1 || true)"
-      case "$outcome" in
-          OK*) echo  "OK" ;;
-          *taken*) echo $outcome ;;
-          *) echo $outcome; exit 1 ;;
-      esac
+      # Log lines (e.g. Sidekiq INFO) may precede "OK": match a whole line
+      if printf '%s\n' "$outcome" | grep -qx OK; then
+          echo "OK"
+      else
+          case "$outcome" in
+              *taken*) echo $outcome ;;
+              *) echo $outcome; exit 1 ;;
+          esac
+      fi
 
       {% endfor %}
   tags:
