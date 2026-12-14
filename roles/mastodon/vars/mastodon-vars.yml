@@ -13,7 +13,10 @@ mastodon_redis_image: redis:7-alpine
 mastodon_redis_container_name: mastodon-redis
 
 # PostgreSQL
-mastodon_postgresql_dir: "{{ mastodon_dir }}/postgres14"
+# mastodon_postgresql_image: postgres:14-alpine
+# mastodon_postgresql_dir: "{{ mastodon_dir }}/postgres14"
+mastodon_postgresql_image: postgres:19-alpine
+mastodon_postgresql_dir: "{{ mastodon_dir }}/postgres19"
 mastodon_postgresql_container_name: mastodon-postgresql
 
 mastodon_postgresql_database: mastodon
