@@ -39,7 +39,8 @@
     restart_policy: unless-stopped
     network_mode: "{{ mastodon_docker_internal_network_name }}"
     volumes:
-      - "{{ mastodon_postgresql_dir }}/data:/var/lib/postgresql/data"
+      # PG 18+ image: PGDATA is /var/lib/postgresql/<major>/docker
+      - "{{ mastodon_postgresql_dir }}/data:/var/lib/postgresql"
       - "{{ mastodon_postgresql_dir }}/initdb:/docker-entrypoint-initdb.d"
     healthcheck:
       test: ['CMD', 'pg_isready', '-U', 'postgres']
