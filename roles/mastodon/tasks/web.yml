@@ -7,6 +7,22 @@
   with_items:
     - "{{ mastodon_web_dir }}/public/system"
 
+# Schema changes the new version needs before it starts; the post-deployment
+# ones run in configure.yml (db:migrate), once the new version is up.
+# See https://docs.joinmastodon.org/admin/upgrading/
+- name: Pre-deployment database migrations
+  community.docker.docker_container:
+    name: migrate-pre-deployment
+    image: "{{ mastodon_web_image }}"
+    detach: false
+    command:
+    - bundle
+    - exec
+    - rake
+    - db:migrate
+    env: "{{ mastodon_env | combine({'SKIP_POST_DEPLOYMENT_MIGRATIONS': 'true'}) }}"
+    network_mode: "{{ mastodon_docker_internal_network_name }}"
+
 - name: Mastodon web container
   community.docker.docker_container:
     name: "{{ mastodon_web_container_name }}"
