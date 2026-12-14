@@ -14,10 +14,3 @@
     - mastodon
     - mastodon.setup
 
-- name: Internal Docker network
-  community.docker.docker_network:
-     name: "{{ mastodon_docker_internal_network_name }}"
-  tags:
-    - mastodon
-    - mastodon.setup
-    - mastodon.setup.docker-network
