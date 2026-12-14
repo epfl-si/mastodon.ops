@@ -1,6 +1,6 @@
 traefik_docker_image: "traefik:v3.7"
 
 # New
-mastodon_version: v4.7.9
+mastodon_version: v5.0.2
 mastodon_web_image: "ghcr.io/mastodon/mastodon:{{ mastodon_version }}"
 mastodon_web_streaming_image: "ghcr.io/mastodon/mastodon-streaming:{{ mastodon_version }}"
