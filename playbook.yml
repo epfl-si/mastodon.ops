@@ -4,7 +4,8 @@
   roles:
     - role: roles/setup
 
-- name: "External Docker network"
+# Before Traefik, which joins both networks
+- name: "Docker networks"
   hosts: all
   gather_facts: false
   tags:
@@ -16,7 +17,10 @@
     - roles/mastodon/vars/mastodon-vars.yml
   tasks:
     - community.docker.docker_network:
-        name: "{{ mastodon_docker_external_network_name }}"
+        name: "{{ item }}"
+      loop:
+        - "{{ mastodon_docker_external_network_name }}"
+        - "{{ mastodon_docker_internal_network_name }}"
 
 - name: "Setup Traefik"
   hosts: all
