@@ -41,9 +41,12 @@
     traefik_external_http_port: 80
     traefik_external_https_port: 443
     traefik_debug: false
+    traefik_dynamic_config_dir: "{{ traefik_root_location }}/conf/dynamic"
+  # Plain copy: epfl_si.traefik.dynamic_config breaks on ansible-core 2.21
+  # (epfl_si.actions deep-copies lazy vars, templating the role's private ones)
   tasks:
-    - epfl_si.traefik.dynamic_config:
-        name: mastodon
+    - ansible.builtin.copy:
+        dest: "{{ traefik_dynamic_config_dir }}/mastodon.yml"
         content: |
           http:
             services:
@@ -66,8 +69,8 @@
                   users:
                   - "{{ _secrets.epfl_account_basic_auth }}"
 
-    - epfl_si.traefik.dynamic_config:
-        name: prometheus
+    - ansible.builtin.copy:
+        dest: "{{ traefik_dynamic_config_dir }}/prometheus.yml"
         content: |
           http:
             services:
