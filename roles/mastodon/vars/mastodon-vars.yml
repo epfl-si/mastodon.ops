@@ -38,7 +38,7 @@ mastodon_env:
   # Redis
   # -----
   REDIS_HOST: "{{ mastodon_redis_container_name }}"
-  REDIS_PORT: "{{ mastodon_redis_port | default('6379') }}"
+  REDIS_PORT: "{{ mastodon_redis_port | default('6379') | string }}"
 
   # PostgreSQL
   # ----------
