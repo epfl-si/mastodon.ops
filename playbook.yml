@@ -35,6 +35,7 @@
       - name: "{{ mastodon_docker_internal_network_name }}" # Metrics
     traefik_use_acme_prod_ca: true
     traefik_external_http_port: 80
+    traefik_external_https_port: 443
     traefik_debug: false
   tasks:
     - epfl_si.traefik.dynamic_config:
