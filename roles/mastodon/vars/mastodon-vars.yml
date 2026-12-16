@@ -46,7 +46,7 @@ mastodon_env:
   DB_NAME: "{{ mastodon_postgresql_database }}"
   DB_USER: "{{ mastodon_postgresql_user }}"
   DB_PASS: "{{ mastodon_postgresql_password }}"
-  DB_PORT: "{{ mastodon_postgresql_port | default('5432') }}"
+  DB_PORT: "{{ mastodon_postgresql_port | default('5432') | string }}"
 
   # Active record encryption
   # ........................
@@ -82,7 +82,7 @@ mastodon_env:
   # Note: it uses https://guides.rubyonrails.org/action_mailer_basics.html#action-mailer-configuration
   # ------------
   SMTP_SERVER: "{{ _secrets.smtp_server }}"
-  SMTP_PORT: "{{ _secrets.smtp_port }}"
+  SMTP_PORT: "{{ _secrets.smtp_port | string }}"
   SMTP_LOGIN: "{{ _secrets.smtp_login }}"
   SMTP_PASSWORD: "{{ _secrets.smtp_password }}"
   SMTP_FROM_ADDRESS: "{{ _secrets.smtp_from_address }}"
