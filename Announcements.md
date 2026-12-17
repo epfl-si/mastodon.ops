@@ -4,6 +4,39 @@ This list announcements done by [@epfladmin] on https://social.epfl.ch.
 
 #EPFL #MastodonUpdate #BOFH
 
+### Dec 17
+
+🎄 Christmas came early this year! 🎁
+
+The Mastodon instance of :logo_epfl: has a new home and a new look: it now runs v5.0.2 on a brand new server.
+
+Under the tree:
+ • A redesigned web interface
+ • A new composer
+ • A setting to hide your own posts and boosts from your feed (your boosts are now hidden by default)
+ • Follow a hashtag directly from its menu
+
+A closer look: https://blog.joinmastodon.org/2026/10/5.0-a-closer-look/
+
+Thanks for your patience this morning! 🐘
+
+#EPFL #MastodonUpdate #BOFH
+
+→ https://social.epfl.ch/@epfladmin/117799976145418011
+
+
+
+📢 The Mastodon instance of :logo_epfl: is moving to a new server this morning and will be upgraded to v5.0.2 at the same time: https://github.com/mastodon/mastodon/releases/tag/v5.0.2.
+
+The service will be unavailable from now until about 07:00. Posts from other servers will arrive once we are back.
+
+Thanks for your patience! 🐘
+
+#EPFL #MastodonUpdate #BOFH
+
+→ https://social.epfl.ch/@epfladmin/117799784581567399
+
+
 ### Dec 16
 
 📢 The Mastodon instance of :logo_epfl: has been successfully upgraded to the version v4.7.9: https://github.com/mastodon/mastodon/releases/tag/v4.7.9. This security release fixes, among others, a denial of service in search indexing.
