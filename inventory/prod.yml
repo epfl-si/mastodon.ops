@@ -2,4 +2,4 @@ all:
   hosts:
     social.epfl.ch:
       ansible_user: root
-      ansible_host: 86.119.31.242
+      ansible_host: 86.119.68.119
