@@ -36,6 +36,35 @@
     - setup
     - setup.docker
 
+# Ubuntu's 50unattended-upgrades selects the security updates. Docker is not
+# one of its origins: its update restarts all containers, so do it by hand.
+- name: Enable unattended security updates
+  become: true
+  ansible.builtin.copy:
+    dest: /etc/apt/apt.conf.d/52unattended-upgrades-local
+    mode: '0644'
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
+      // Kernel updates wait for a manual reboot
+      Unattended-Upgrade::Automatic-Reboot "false";
+  tags:
+    - setup
+    - setup.unattended-upgrades
+
+- name: Run the unattended updates every day
+  become: true
+  ansible.builtin.systemd:
+    name: "{{ item }}"
+    enabled: true
+    state: started
+  loop:
+    - apt-daily.timer
+    - apt-daily-upgrade.timer
+  tags:
+    - setup
+    - setup.unattended-upgrades
+
 - name: Create directory for Docker's GPG key
   become: true
   ansible.builtin.file:
