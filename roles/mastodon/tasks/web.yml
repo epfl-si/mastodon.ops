@@ -45,7 +45,7 @@
     name: "{{ mastodon_web_container_name }}"
     image: "{{ mastodon_web_image }}"
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000" # Traefik uses the Docker network
     restart_policy: unless-stopped
     image_name_mismatch: ignore
     networks:
@@ -65,7 +65,7 @@
     name: "{{ mastodon_streaming_container_name }}"
     image: "{{ mastodon_web_streaming_image }}"
     ports:
-      - "4000:4000"
+      - "127.0.0.1:4000:4000" # Traefik uses the Docker network
     restart_policy: unless-stopped
     image_name_mismatch: ignore
     networks:
