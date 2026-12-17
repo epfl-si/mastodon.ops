@@ -1,0 +1,21 @@
+/* EPFL colours for Mastodon 5: recolour the default (indigo) palette.
+   Mastodon derives its light, dark and high contrast colours from it. The
+   other theme colours that a user can choose stay as they are. */
+:root {
+  --color-indigo-50: #f5f5f5;  /* Light: page background */
+  --color-indigo-100: #b3e5e2; /* Dark, high contrast: buttons (Léman tint) */
+  --color-indigo-200: #00a79f; /* Dark: links and buttons (Léman) */
+  --color-indigo-500: #007480; /* Light: buttons (Canard) */
+  --color-indigo-700: #007480; /* Light: links (Canard) */
+  --color-indigo-800: #3d3d3d; /* Dark: soft borders */
+  --color-indigo-900: #212121; /* Dark: background */
+  --color-indigo-950: #1a1a1a; /* Dark: page background */
+
+  --color-grey-100: #e6e6e6;   /* Dark: text */
+  --color-grey-900: #212121;   /* Light: text */
+}
+
+/* Entra ID login button (Rouge suisse) */
+.button-openid_connect {
+  background: #ff0000 !important;
+}
