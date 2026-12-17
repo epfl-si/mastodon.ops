@@ -65,22 +65,35 @@ The configuration as code will deploy everything in `/srv`:
 While folders name are self-explainatory, the storage is not always the VM's
 disk. We have 2 (ceph) volumes mounted in the VM. They are using LVM. One is for
 the backups, the other one for the data that may grow with time (mastodon upload
-and cache, prometheus data).
+and cache). PostgreSQL, Redis and Prometheus data are on the VM's disk.
 
 ```sh
-root@mastodon:~# lsblk
+root@social-prod:~# lsblk
 
-vda                           100G disk
-└─vda1                        100G part /
-vdb                            50G disk
-└─vdb1                         50G part
-  └─mastodon--backup-backup    40G lvm  /srv/backups
-vdc                           400G disk
-└─vdc1                        400G part
-  ├─mastodon--data-web         25G lvm  /srv/mastodon/web
-  ├─mastodon--data-cache      100G lvm  /srv/mastodon/web/public/system/cache
-  └─mastodon--data-prometheus  15G lvm  /srv/prometheus/data
+sda                         100G disk
+└─sda1                     98.9G part /
+sdb                         750G disk
+└─mastodon--backup-backup   400G lvm  /srv/backups
+sdc                         500G disk
+└─mastodon--data-data       300G lvm  /srv/mastodon/web
 ```
+
+Both volumes have free space. To extend one, without downtime:
+
+```sh
+lvextend -r -L +50G mastodon-data/data
+```
+
+> [!IMPORTANT]
+> Ansible does not create these volumes, nor their `/etc/fstab` entries. Do it by
+> hand on a new VM, before the first deployment. Disk names (`sdb`, `sdc`) can
+> change at each reboot: use the LVM names.
+
+
+## Move to another VM
+
+Deploy on the new VM, then copy the data with [migrate-host.sh]. Its header
+explains the prerequisites.
 
 
 
@@ -95,6 +108,7 @@ vdc                           400G disk
 [Let's Encrypt]: https://letsencrypt.org/
 
 [vars/versions.yml]: vars/versions.yml
+[migrate-host.sh]: migrate-host.sh
 [adhoc.rb]: roles/mastodon/templates/adhoc.rb
 
 <a rel="me" href="https://social.epfl.ch/@epfladmin"> </a>
