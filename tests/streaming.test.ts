@@ -1,6 +1,6 @@
 // Live updates reach the streaming container through Traefik:
 //   bun test tests/streaming.test.ts
-//   MASTODON_URL=https://mastodon-test.fsd.team bun test tests/streaming.test.ts
+//   MASTODON_URL=https://social-test.fsd.team bun test tests/streaming.test.ts
 import { expect, test } from 'bun:test'
 
 const HTTP_OK = 200
