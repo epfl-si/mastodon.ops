@@ -7,10 +7,27 @@
   with_items:
     - "{{ mastodon_web_dir }}/public/system"
 
+# On a new host the database is empty: Mastodon refuses to skip the
+# post-deployment migrations then, and configure.yml creates the whole schema.
+- name: Look for an existing Mastodon schema
+  community.docker.docker_container_exec:
+    container: "{{ mastodon_postgresql_container_name }}"
+    argv:
+    - psql
+    - -U
+    - postgres
+    - -d
+    - "{{ mastodon_postgresql_database }}"
+    - -Atc
+    - SELECT to_regclass('public.accounts') IS NOT NULL
+  register: _mastodon_schema
+  changed_when: false
+
 # Schema changes the new version needs before it starts; the post-deployment
 # ones run in configure.yml (db:migrate), once the new version is up.
 # See https://docs.joinmastodon.org/admin/upgrading/
 - name: Pre-deployment database migrations
+  when: _mastodon_schema.stdout | trim == 't'
   community.docker.docker_container:
     name: migrate-pre-deployment
     image: "{{ mastodon_web_image }}"
