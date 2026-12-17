@@ -39,16 +39,3 @@ groups:
         description: {% raw -%}
         "The {{ $labels.fstype }} partition {{ $labels.device }} ({{ $labels.mountpoint }}) has only {{ $value }} megabytes remaining."
 {% endraw %}
-
-    - alert: "{{ inventory_hostname }} disk with cache is nearly full"
-      expr: {% raw -%}
-      'floor(node_filesystem_free_bytes{mountpoint="/srv/mastodon/web/public/system/cache"} / 1048576) < 5 * 1024'
-{% endraw %}
-      for: 15m
-      labels:
-        owner: mastodon-admin
-      annotations:
-        summary: "{{ inventory_hostname }} disk with cache is nearly full"
-        description: {% raw -%}
-        "The {{ $labels.fstype }} partition {{ $labels.device }} ({{ $labels.mountpoint }}) has only {{ $value }} megabytes remaining."
-{% endraw %}
