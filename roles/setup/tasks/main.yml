@@ -27,6 +27,7 @@
       - catimg
       - curl
       - gnupg
+      - make
       - ncdu
       - software-properties-common
       - tree
