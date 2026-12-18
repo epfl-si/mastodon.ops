@@ -1,0 +1,39 @@
+# Full-text search backend. Mastodon shows "Not available on <domain>" in
+# the search options without it.
+# See https://docs.joinmastodon.org/admin/elasticsearch/
+
+# OpenSearch refuses to start below this limit (bootstrap check)
+- name: OpenSearch memory map limit
+  ansible.posix.sysctl:
+    name: vm.max_map_count
+    value: "262144"
+    sysctl_file: /etc/sysctl.d/90-opensearch.conf
+
+# The image runs as uid 1000
+- name: OpenSearch directories
+  ansible.builtin.file:
+    state: directory
+    path: "{{ mastodon_opensearch_dir }}/data"
+    owner: "1000"
+    group: "1000"
+
+# Security plugin off: the container is only on the internal network
+- name: OpenSearch container
+  community.docker.docker_container:
+    name: "{{ mastodon_opensearch_container_name }}"
+    image: "{{ mastodon_opensearch_image }}"
+    restart_policy: unless-stopped
+    network_mode: "{{ mastodon_docker_internal_network_name }}"
+    volumes:
+      - "{{ mastodon_opensearch_dir }}/data:/usr/share/opensearch/data"
+    env:
+      discovery.type: single-node
+      bootstrap.memory_lock: "true"
+      DISABLE_SECURITY_PLUGIN: "true"
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      OPENSEARCH_JAVA_OPTS: "-Xms{{ mastodon_opensearch_heap }} -Xmx{{ mastodon_opensearch_heap }}"
+    ulimits:
+      - memlock:-1:-1
+      - nofile:65536:65536
+    healthcheck:
+      test: ['CMD-SHELL', "curl -s localhost:9200/_cluster/health | grep -vq '\"status\":\"red\"'"]
