@@ -47,6 +47,11 @@ pgdumpall:	## Run pg_dumpall to {{ mastodon_postgresql_dir }}/data/BACKUPS/
 	docker exec {{ mastodon_postgresql_container_name }} pg_dumpall -c -U postgres > {{ mastodon_postgresql_dir }}/data/BACKUPS/$$(date +%Y-%m-%d)_pgdumpall.dump
 	ls -alh {{ mastodon_postgresql_dir }}/data/BACKUPS/
 
+##@ Search Support
+.PHONY: search-deploy
+search-deploy:	## Create the search indices and index all data (slow)
+	docker exec {{ mastodon_web_container_name }} tootctl search deploy
+
 ##@ Danger zone
 .PHONY: stop
 stop:	## Stop all containers with mastodon in their names
