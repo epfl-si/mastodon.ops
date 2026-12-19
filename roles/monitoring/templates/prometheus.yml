@@ -27,6 +27,10 @@ scrape_configs:
   - job_name: "prometheus"
     static_configs:
       - targets: ['localhost:9090']
+    # Prometheus asks for a password, also from itself (web.yml)
+    basic_auth:
+      username: prometheus
+      password: "{{ _secrets.prometheus_self_password }}"
     relabel_configs:
       - source_labels: [__address__]
         target_label: instance

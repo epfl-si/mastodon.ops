@@ -1,0 +1,7 @@
+# Basic auth of Prometheus, checked by Prometheus itself, also on the
+# Docker network. See https://prometheus.io/docs/prometheus/latest/configuration/https/
+# Each secret is an htpasswd line, e.g. "epfl:$2y$..."
+basic_auth_users:
+{% for line in prometheus_basic_auth_users %}
+  {{ line.split(':', 1)[0] }}: '{{ line.split(':', 1)[1] }}'
+{% endfor %}

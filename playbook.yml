@@ -103,7 +103,7 @@
                 tls: true
                 middlewares:
                   - prometheus-strip-prefix
-                  - basic-auth
+                # Basic auth: done by Prometheus itself (web.yml)
 
               # Serves alertmanager on https://{{ inventory_hostname }}/alertmanager/
               alertmanager:

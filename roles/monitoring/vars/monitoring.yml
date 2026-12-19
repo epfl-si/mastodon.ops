@@ -12,3 +12,10 @@ alertmanager_container_name: alertmanager
 
 # Telegram group of the alerts, sent by the bot @epflidevfsdbot
 alertmanager_telegram_chat_id: -1005870949783
+
+# Users of https://<host>/prometheus/ (htpasswd lines, bcrypt):
+#   epfl: humans, noc: the NOC Grafana, prometheus: the self-scrape
+prometheus_basic_auth_users:
+  - "{{ _secrets.epfl_account_basic_auth }}"
+  - "{{ _secrets.noc_basic_auth }}"
+  - "{{ _secrets.prometheus_self_basic_auth }}"

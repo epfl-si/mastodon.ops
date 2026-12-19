@@ -16,6 +16,13 @@
     dest: "{{ prometheus_dir }}/prometheus.yml"
   register: _prom_config_change
 
+- name: Prometheus basic auth
+  ansible.builtin.template:
+    src: web.yml
+    dest: "{{ prometheus_dir }}/web.yml"
+    mode: '0644'
+  register: _prom_web_change
+
 - name: Copy prometheus rules
   template: 
     src: "{{ item }}"
@@ -32,6 +39,7 @@
       - name: "{{ mastodon_docker_internal_network_name }}"
     volumes:
       - "{{ prometheus_dir }}/prometheus.yml:/prometheus/prometheus.yml"
+      - "{{ prometheus_dir }}/web.yml:/prometheus/web.yml:ro"
       - "{{ prometheus_dir }}/data:/prometheus/data"
       - "{{ prometheus_dir }}/rules:/rules"
     ports:
@@ -39,11 +47,14 @@
     command:
       - '--web.external-url=/prometheus'
       - '--web.route-prefix=/'
+      - '--web.config.file=/prometheus/web.yml'
       - '--storage.tsdb.retention.time=60d' # https://prometheus.io/docs/prometheus/latest/storage/#operational-aspects
     restart_policy: 'unless-stopped'
     restart: >-
       {{
         _prom_config_change.changed 
+        or
+        _prom_web_change.changed
         or
         (_prom_rules | default({})) is changed
       }}
