@@ -4,6 +4,16 @@ This list announcements done by [@epfladmin] on https://social.epfl.ch.
 
 #EPFL #MastodonUpdate #BOFH
 
+### Dec 19
+
+📢 The Mastodon instance of :logo_epfl: has been upgraded to v5.0.4: https://github.com/mastodon/mastodon/releases/tag/v5.0.4. Together with v5.0.3, it fixes several security issues: https://github.com/mastodon/mastodon/releases/tag/v5.0.3.
+
+🔎 New: full-text search! Find your own posts, the posts you interacted with, and the public posts of people who opted in (setting "Include public posts in search results"). Older posts will appear in the results over the day.
+
+#EPFL #MastodonUpdate #BOFH
+
+→ https://social.epfl.ch/@epfladmin/117812904700993269
+
 ### Dec 17
 
 🎄 Christmas came early this year! 🎁
