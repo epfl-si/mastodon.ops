@@ -40,6 +40,17 @@
     - mastodon.pg
     - mastodon.pg.purge
 
+- name: Mastodon search (OpenSearch)
+  include_tasks:
+    file: opensearch.yml
+    apply:
+      tags:
+        - mastodon
+        - mastodon.opensearch
+  tags:
+    - mastodon
+    - mastodon.opensearch
+
 - name: Mastodon frontend (Web)
   include_tasks:
     file: web.yml
