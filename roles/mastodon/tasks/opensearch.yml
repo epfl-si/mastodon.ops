@@ -23,6 +23,8 @@
     name: "{{ mastodon_opensearch_container_name }}"
     image: "{{ mastodon_opensearch_image }}"
     restart_policy: unless-stopped
+    memory: "{{ mastodon_opensearch_memory }}"
+    memory_swap: "{{ mastodon_opensearch_memory }}"
     network_mode: "{{ mastodon_docker_internal_network_name }}"
     volumes:
       - "{{ mastodon_opensearch_dir }}/data:/usr/share/opensearch/data"

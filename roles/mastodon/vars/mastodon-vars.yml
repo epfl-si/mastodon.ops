@@ -18,6 +18,9 @@ mastodon_opensearch_image: opensearchproject/opensearch:2
 mastodon_opensearch_container_name: mastodon-opensearch
 # The test host has 4 GB of RAM and no swap
 mastodon_opensearch_heap: "{{ '512m' if inventory_mode == 'test' else '1g' }}"
+# cgroup limit: heap plus off-heap memory (3x the heap), so an overflow kills
+# OpenSearch instead of starving the host
+mastodon_opensearch_memory: "{{ '1536m' if inventory_mode == 'test' else '3g' }}"
 
 # PostgreSQL
 # mastodon_postgresql_image: postgres:14-alpine
