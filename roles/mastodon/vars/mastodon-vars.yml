@@ -14,13 +14,15 @@ mastodon_redis_container_name: mastodon-redis
 
 # OpenSearch
 mastodon_opensearch_dir: "{{ mastodon_dir }}/opensearch"
-mastodon_opensearch_image: opensearchproject/opensearch:2
+# Pinned: test a new version on the test host first
+mastodon_opensearch_image: opensearchproject/opensearch:2.19.9
 mastodon_opensearch_container_name: mastodon-opensearch
-# The test host has 4 GB of RAM and no swap
-mastodon_opensearch_heap: "{{ '512m' if inventory_mode == 'test' else '1g' }}"
-# cgroup limit: heap plus off-heap memory (3x the heap), so an overflow kills
-# OpenSearch instead of starving the host
-mastodon_opensearch_memory: "{{ '1536m' if inventory_mode == 'test' else '3g' }}"
+# Hosts have no swap. Test: 4 GB of RAM. Prod: 16 GB of RAM, 2.2M statuses
+mastodon_opensearch_heap: "{{ '512m' if inventory_mode == 'test' else '2g' }}"
+# cgroup limit, so an overflow kills OpenSearch instead of starving the host.
+# Measured: 512m heap = 1.05 GiB RSS (about 550 MiB off-heap).
+# The page cache of the index counts too: prod gets room to cache it
+mastodon_opensearch_memory: "{{ '1536m' if inventory_mode == 'test' else '6g' }}"
 
 # PostgreSQL
 # mastodon_postgresql_image: postgres:14-alpine

@@ -34,6 +34,10 @@
       DISABLE_SECURITY_PLUGIN: "true"
       DISABLE_INSTALL_DEMO_CONFIG: "true"
       OPENSEARCH_JAVA_OPTS: "-Xms{{ mastodon_opensearch_heap }} -Xmx{{ mastodon_opensearch_heap }}"
+      # Query insights writes a top_queries index every day: not used
+      search.insights.top_queries.latency.enabled: "false"
+      search.insights.top_queries.cpu.enabled: "false"
+      search.insights.top_queries.memory.enabled: "false"
     ulimits:
       - memlock:-1:-1
       - nofile:65536:65536
