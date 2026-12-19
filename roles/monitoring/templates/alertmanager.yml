@@ -10,7 +10,7 @@ route:
   # The root route must not have any matchers as it is the entry point for
   # all alerts. It needs to have a receiver configured so alerts that do not
   # match any of the sub-routes are sent to someone.
-  receiver: 'nborboen' # 'mastodon-admin'
+  receiver: telegram
 
   # The labels by which incoming alerts are grouped together. For example,
   # multiple alerts coming in for cluster=A and alertname=LatencyHigh would
@@ -97,6 +97,12 @@ route:
 #   equal: ['alertname']
 
 receivers:
+- name: telegram
+  telegram_configs:
+  - bot_token: "{{ _secrets.telegram_bot_token }}"
+    chat_id: {{ alertmanager_telegram_chat_id }}
+    parse_mode: HTML
+
 - name: 'mastodon-admin'
   email_configs:
   - to: 'mastodon-admin@groupes.epfl.ch'

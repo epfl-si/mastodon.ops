@@ -9,3 +9,6 @@ nodeexporter_container_name: node-exporter
 
 alertmanager_image: quay.io/prometheus/alertmanager:latest #prom/alertmanager:latest
 alertmanager_container_name: alertmanager
+
+# Telegram group of the alerts, sent by the bot @epflidevfsdbot
+alertmanager_telegram_chat_id: -1005870949783

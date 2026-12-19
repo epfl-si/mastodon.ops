@@ -1,0 +1,150 @@
+{% raw %}
+# Alerts of the host and of Mastodon, sent to Telegram by Alertmanager.
+# Every alert has the `host` label (Prometheus external label).
+#
+# Severities:
+#   - critical: the service is down or about to be
+#   - warning:  degraded, act within the day
+#   - info:     to know, no action needed
+groups:
+  - name: Host
+    rules:
+    - alert: TargetDown
+      expr: up == 0
+      for: 5m
+      labels:
+        severity: critical
+      annotations:
+        summary: "{{ $labels.job }} is down"
+        description: "Prometheus cannot scrape {{ $labels.job }} since 5 minutes."
+
+    # The hosts have no swap: when the memory runs out, the host hangs
+    # instead of killing a process (social-test, 2026-12-19)
+    - alert: MemoryLow
+      expr: node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes < 0.10
+      for: 5m
+      labels:
+        severity: critical
+      annotations:
+        summary: "Only {{ $value | humanizePercentage }} of the memory is available"
+        description: "Find the container that uses the memory: docker stats --no-stream"
+
+    - alert: MemoryPressure
+      expr: rate(node_pressure_memory_waiting_seconds_total[5m]) > 0.10
+      for: 10m
+      labels:
+        severity: warning
+      annotations:
+        summary: "Processes wait for memory {{ $value | humanizePercentage }} of the time"
+        description: "The kernel reclaims memory all the time. The host can hang soon."
+
+    - alert: OOMKill
+      expr: increase(node_vmstat_oom_kill[10m]) > 0
+      labels:
+        severity: warning
+      annotations:
+        summary: "The kernel killed a process: out of memory"
+        description: "Find it with: journalctl -k | grep -i oom"
+
+    - alert: CPUHigh
+      expr: 1 - avg(rate(node_cpu_seconds_total{mode="idle"}[5m])) > 0.90
+      for: 15m
+      labels:
+        severity: warning
+      annotations:
+        summary: "The CPU is {{ $value | humanizePercentage }} busy since 15 minutes"
+
+    # Predicts from the last 6 hours, e.g. a cache that grows quickly
+    - alert: DiskFullIn24h
+      expr: >-
+        predict_linear(node_filesystem_avail_bytes{fstype!~"tmpfs|vfat"}[6h], 24 * 3600) < 0
+        and node_filesystem_avail_bytes{fstype!~"tmpfs|vfat"} / node_filesystem_size_bytes < 0.20
+      for: 1h
+      labels:
+        severity: warning
+      annotations:
+        summary: "{{ $labels.mountpoint }} will be full in less than 24 hours"
+
+    - alert: HostRebooted
+      expr: node_time_seconds - node_boot_time_seconds < 600
+      labels:
+        severity: info
+      annotations:
+        summary: "The host started {{ $value | humanizeDuration }} ago"
+
+  - name: Mastodon
+    rules:
+    - alert: HTTPErrors
+      expr: >-
+        sum(rate(traefik_service_requests_total{service="mastodon@file", code=~"5.."}[5m]))
+        / sum(rate(traefik_service_requests_total{service="mastodon@file"}[5m])) > 0.05
+      for: 10m
+      labels:
+        severity: critical
+      annotations:
+        summary: "{{ $value | humanizePercentage }} of the requests fail with a 5xx error"
+
+    - alert: HTTPSlow
+      expr: >-
+        histogram_quantile(0.95, sum by (le) (rate(traefik_service_request_duration_seconds_bucket{service="mastodon@file"}[5m]))) > 3
+      for: 15m
+      labels:
+        severity: warning
+      annotations:
+        summary: "5% of the requests take more than {{ $value | humanizeDuration }}"
+
+    - alert: PumaBacklog
+      expr: sum(ruby_puma_request_backlog) > 10
+      for: 5m
+      labels:
+        severity: warning
+      annotations:
+        summary: "{{ $value }} requests wait for a Puma thread"
+
+    - alert: DatabasePoolWaiting
+      expr: sum(ruby_active_record_connection_pool_waiting) > 0
+      for: 5m
+      labels:
+        severity: warning
+      annotations:
+        summary: "{{ $value }} threads wait for a database connection"
+
+    - alert: SidekiqQueueLate
+      expr: max by (queue) (ruby_sidekiq_queue_latency_seconds) > 300
+      for: 10m
+      labels:
+        severity: warning
+      annotations:
+        summary: "Sidekiq queue {{ $labels.queue }} is {{ $value | humanizeDuration }} late"
+        description: "Federation, notifications or e-mails are delayed."
+
+    # About 3% of the jobs fail in normal use (e.g. unreachable instances)
+    - alert: SidekiqFailures
+      expr: >-
+        sum(rate(ruby_sidekiq_failed_jobs_total[30m]))
+        / sum(rate(ruby_sidekiq_jobs_total[30m])) > 0.20
+      for: 30m
+      labels:
+        severity: warning
+      annotations:
+        summary: "{{ $value | humanizePercentage }} of the Sidekiq jobs fail"
+
+    # See the header of adhoc.rb
+    - alert: AdhocMetricsStale
+      expr: time() - ruby_mastodon_adhoc_last_refresh > 900
+      for: 5m
+      labels:
+        severity: warning
+      annotations:
+        summary: "The ad hoc metrics are {{ $value | humanizeDuration }} old"
+        description: "Look for \"[adhoc]\" in the logs of the prometheus exporter container."
+
+    - alert: OpenReports
+      expr: ruby_mastodon_open_reports > 0
+      for: 1h
+      labels:
+        severity: info
+      annotations:
+        summary: "{{ $value }} moderation reports are open"
+        description: "Review them in Moderation > Reports."
+{% endraw %}
